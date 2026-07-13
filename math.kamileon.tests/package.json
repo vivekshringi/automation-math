@@ -1,0 +1,49 @@
+{
+  "name": "automation-tests-for-eregio",
+  "version": "1.0.0",
+  "description": "This repo is to cover all end to end tests for Eregio application",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "test:all": "npx playwright test",
+    "test:debug": "playwright test --debug",
+    "service": "node ./service/triggers.ts",
+    "test:eregio:chrome": "npx playwright test --project=\"eregio Tests with Chrome\"",
+    "test:eregio:firefox": "npx playwright test --project=firefox",
+    "test:eregio:safari": "npx playwright test --project=safari",
+    "test:eregio:edge": "npx playwright test --project=edge",
+    "test:eregio:mobile:android": "npx playwright test --project=android",
+    "test:eregio:mobile:iphone": "npx playwright test --project=iphone",
+    "prepare": "husky",
+    "format:check": "prettier . --check",
+    "format:write": "prettier . --write",
+    "lint": "tsc --noEmit && eslint . ",
+    "lint:fix": "eslint --fix .",
+    "updateTestStatus": "node ./dist/scripts/RunUpdate.js",
+    "build": "tsc"
+  },
+  "author": "Vivek Shringi",
+  "license": "ISC",
+  "dependencies": {
+    "@axe-core/playwright": "^4.10.2",
+    "@faker-js/faker": "^9.9.0",
+    "axios": "1.18.1",
+    "dotenv": "^16.5.0",
+    "@playwright/test": "^1.58.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.29.0",
+    "@types/node": "^22.7.5",
+    "eslint": "^9.29.0",
+    "eslint-config-prettier": "10.1.8",
+    "eslint-plugin-playwright": "2.3.0",
+    "eslint-plugin-prettier": "5.5.4",
+    "husky": "^9.1.7",
+    "json-patch": "^0.7.0",
+    "prettier": "3.6.2",
+    "type-fest": "^5.4.4",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.34.1",
+    "node-cron": "4.6.0"
+  }
+}

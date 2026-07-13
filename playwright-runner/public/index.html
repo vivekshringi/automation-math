@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Playwright Runner</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="bg-orb bg-orb-a"></div>
+    <div class="bg-orb bg-orb-b"></div>
+
+    <section id="authGate" class="auth-gate" aria-label="Sign in to Playwright Runner">
+      <form id="loginForm" class="auth-card" novalidate>
+        <img src="/nagarro-logo.jpg" alt="Nagarro" class="auth-logo" />
+        <h1 class="auth-title">Playwright Runner Access</h1>
+        <p class="auth-subtitle">Sign in with your credentials to continue.</p>
+
+        <label class="auth-field" for="usernameInput">
+          <span>Username</span>
+          <input id="usernameInput" name="username" type="text" autocomplete="username" required />
+        </label>
+
+        <label class="auth-field" for="passwordInput">
+          <span>Password</span>
+          <input
+            id="passwordInput"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            required
+          />
+        </label>
+
+        <p id="loginError" class="auth-error" role="alert" aria-live="assertive"></p>
+        <button id="loginBtn" class="btn auth-submit" type="submit">Sign In</button>
+      </form>
+    </section>
+
+    <main id="appMain" class="container hidden" aria-hidden="true">
+      <section class="panel processes-panel" aria-label="Active processes and controls">
+        <header class="app-header" aria-label="Application title">
+          <div class="app-header-row">
+            <div class="brand-block">
+              <img src="/nagarro-logo.jpg" alt="Nagarro" class="app-logo" />
+              <div>
+                <h1 class="app-title">Playwright Runner</h1>
+                <p class="app-subtitle">Execute Playwright scripts with live output and process control</p>
+              </div>
+            </div>
+            <div class="header-controls">
+              <span id="authUserLabel" class="muted auth-user" hidden></span>
+              <label class="theme-picker" for="themeSelect">
+                <span>Theme</span>
+                <select id="themeSelect" class="select select-theme">
+                  <option value="white">White</option>
+                  <option value="dark">Dark</option>
+                </select>
+              </label>
+              <button id="logoutBtn" class="btn btn-subtle" type="button">Logout</button>
+            </div>
+          </div>
+        </header>
+        <div class="section-title-row section-title-row-tight">
+          <h2>Processes</h2>
+          <div class="actions-row actions-wrap">
+            <button id="viewReportBtn" class="btn btn-subtle" type="button">View Report</button>
+            <button id="viewConfigBtn" class="btn btn-subtle" type="button">Load Config</button>
+            <button id="refreshBtn" class="btn btn-subtle" type="button">Refresh</button>
+            <button id="resetBtn" class="btn btn-danger" type="button">Reset</button>
+            <button id="globalStopBtn" class="btn btn-danger" type="button">Stop All</button>
+          </div>
+        </div>
+        <div class="section-title-row section-title-row-tight">
+          <span id="processMeta" class="muted">Loading...</span>
+        </div>
+        <div id="processList" class="process-list"></div>
+      </section>
+
+      <div
+        id="verticalResizeHandle"
+        class="resize-handle resize-handle-horizontal"
+        role="separator"
+        aria-orientation="horizontal"
+        aria-label="Resize Processes and Workspace sections"
+      ></div>
+
+      <section class="workspace-layout" aria-label="Workspace panels">
+        <section class="panel scripts-panel" aria-label="Scripts">
+          <div class="section-title-row">
+            <h2>Scripts</h2>
+          </div>
+          <div id="scriptsGrid" class="scripts-grid"></div>
+        </section>
+
+        <div
+          id="leftResizeHandle"
+          class="resize-handle resize-handle-vertical"
+          role="separator"
+          aria-orientation="vertical"
+          aria-label="Resize Scripts and Console Output sections"
+        ></div>
+
+        <section class="panel console-panel" aria-label="Console output">
+          <div class="section-title-row">
+            <h2>Console Output</h2>
+            <div class="actions-row">
+              <select id="consoleFilter" class="select"></select>
+              <button id="clearConsoleBtn" class="btn btn-subtle" type="button">Clear Console</button>
+            </div>
+          </div>
+          <pre id="consoleOutput" class="console"></pre>
+        </section>
+
+        <div
+          id="rightResizeHandle"
+          class="resize-handle resize-handle-vertical"
+          role="separator"
+          aria-orientation="vertical"
+          aria-label="Resize Console Output and Playwright Config sections"
+        ></div>
+
+        <section class="panel config-panel" aria-label="Playwright config">
+          <div class="section-title-row">
+            <h2>Playwright Config</h2>
+            <span id="configMeta" class="muted">Click Load Config to fetch</span>
+          </div>
+          <pre id="configOutput" class="config-view">No config loaded yet.</pre>
+        </section>
+      </section>
+
+      <p id="toast" class="toast" role="status" aria-live="polite"></p>
+    </main>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>

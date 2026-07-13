@@ -1,0 +1,171 @@
+{
+  "config": {
+    "configFile": "/Users/vivekshringi01/Documents/gitRepos/myWork/automation.math.kamileon/math.kamileon.tests/playwright.config.ts",
+    "rootDir": "/Users/vivekshringi01/Documents/gitRepos/myWork/automation.math.kamileon/math.kamileon.tests/tests",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/vivekshringi01/Documents/gitRepos/myWork/automation.math.kamileon/math.kamileon.tests/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "prepare db",
+        "name": "prepare db",
+        "testDir": "/Users/vivekshringi01/Documents/gitRepos/myWork/automation.math.kamileon/math.kamileon.tests/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/setup/global.setup.ts"
+        ],
+        "timeout": 140000
+      },
+      {
+        "outputDir": "/Users/vivekshringi01/Documents/gitRepos/myWork/automation.math.kamileon/math.kamileon.tests/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "math.kamileon Tests with Chrome",
+        "name": "math.kamileon Tests with Chrome",
+        "testDir": "/Users/vivekshringi01/Documents/gitRepos/myWork/automation.math.kamileon/math.kamileon.tests/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/math.kamileon/*.spec.ts"
+        ],
+        "timeout": 140000
+      },
+      {
+        "outputDir": "/Users/vivekshringi01/Documents/gitRepos/myWork/automation.math.kamileon/math.kamileon.tests/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "cleanup",
+        "name": "cleanup",
+        "testDir": "/Users/vivekshringi01/Documents/gitRepos/myWork/automation.math.kamileon/math.kamileon.tests/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/*/global.teardown.ts"
+        ],
+        "timeout": 140000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "html",
+        {
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "test-results.json"
+        }
+      ],
+      [
+        "list",
+        null
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "runAgents": "none",
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "3way",
+    "version": "1.58.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "math.kamileon/ai.request.spec.ts",
+      "file": "math.kamileon/ai.request.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Get AI Solution",
+          "file": "math.kamileon/ai.request.spec.ts",
+          "line": 5,
+          "column": 6,
+          "specs": [
+            {
+              "title": "if login works with valid credentials",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 140000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "math.kamileon Tests with Chrome",
+                  "projectName": "math.kamileon Tests with Chrome",
+                  "results": [
+                    {
+                      "workerIndex": 25,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2297,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "Login successful, token received: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NTgwLCJpYXQiOjE3ODM0MTA4OTYsImV4cCI6MTc4MzQxNDQ5Nn0.aW1o0svCj55Ayu7cV26iN5qaP2zMYgYynwx9VmwkdFA\n"
+                        },
+                        {
+                          "text": "Sending request to AI service with data: {\n  imageData: \u001b[32m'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'\u001b[39m... 343176 more characters,\n  mimeType: \u001b[32m'image/png'\u001b[39m,\n  model: \u001b[32m'gpt-4o'\u001b[39m\n}\n"
+                        },
+                        {
+                          "text": "AI Solution Response: {\n  hint: \u001b[32m'Look at the layers of ingredients on the pizza. The ingredient on top is the one added last.'\u001b[39m,\n  solution: \u001b[32m'The last ingredient Emil distributed is the onion rings, as they are on top of the other ingredients.'\u001b[39m,\n  maxLength: \u001b[33m500\u001b[39m,\n  model: \u001b[32m'gpt-4o'\u001b[39m\n}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-07T07:54:56.093Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3b66b4839b5a169ae370-0624316ce526781e8a60",
+              "file": "math.kamileon/ai.request.spec.ts",
+              "line": 40,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-07-07T07:54:54.780Z",
+    "duration": 3814.7639999999665,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}
