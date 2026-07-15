@@ -1,13 +1,12 @@
 import { chromium } from 'playwright-core';
 import { updateJsonValue, readJSON } from '../helpers/support.ts';
-import { expect } from '@playwright/test';
 import path from 'path';
 import { fileURLToPath } from 'node:url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const screenshotsDir = path.resolve(__dirname, '../screenshots');
-const baseUrl = 'http://localhost:3000'; // Replace with your API base URL// Replace with your API endpoint
+const baseUrl = process.env.APPLICATION_URL || 'http://localhost:3000'; // Replace with your API base URL// Replace with your API endpoint
 
 async function generateScreenshotsForQuestions() {
   try {
@@ -27,7 +26,8 @@ async function generateScreenshotsForQuestions() {
     await page.fill('#email', 'register-test1@example.com');
     await page.fill('#password', 'Password');
     await page.click('#loginUser');
-    await expect(page.locator('#logoutBtn')).toBeVisible();
+    // eslint-disable-next-line playwright/no-wait-for-selector
+    await page.waitForSelector('#logoutBtn', { timeout: 10000 });
     console.log('[Playwright] Login successful, logout button is visible.');
     const questions = await page.locator('button.question-btn').all();
     console.log(`[Playwright] Found ${questions.length} question buttons on the page.`);

@@ -173,6 +173,18 @@ async function localImageToBase64(filePath: PathLike): Promise<string> {
   throw lastError;
 }
 
+async function fileCheck(fileName: string, directory: string = '../screenshots') {
+  const fullPath = path.join(directory, fileName);
+  console.log(`[File Check] Checking if file exists: ${fullPath}`);
+  try {
+    await readFile(fullPath);
+    console.log(`[File Check] File exists: ${fileName}`);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export {
   countFiles,
   readJsonValue,
@@ -182,4 +194,5 @@ export {
   localImageToBase64,
   updateJsonValueInArray,
   writeJSONFile,
+  fileCheck,
 };

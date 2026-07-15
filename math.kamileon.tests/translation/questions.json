@@ -1,0 +1,20 @@
+[
+  {
+    "id": 127,
+    "source": "www.mathe-kaenguru.de",
+    "age": "9-10",
+    "weightage": 3,
+    "question": "The firefighter is in a hurry. She has to put out the fire and is looking for the quickest way to get there. How many ladders does she have to use?",
+    "optionA": "5",
+    "optionB": "6",
+    "optionC": "7",
+    "optionD": "8",
+    "created": "2026-07-15",
+    "diagram_url": "/images/127/dia.png",
+    "answer": "A",
+    "optionE": "9",
+    "hint": "Count the number of ladders the firefighter needs to cross to reach the fire. Consider both horizontal and vertical movements.",
+    "solution": "The firefighter needs to use 5 ladders to reach the fire.",
+    "year": "2024"
+  }
+]

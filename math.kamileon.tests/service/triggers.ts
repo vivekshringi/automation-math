@@ -1,18 +1,16 @@
 // import cron from 'node-cron';
-import { translateAll } from './translation-service.ts';
-import { generateSolutionsByAIInBulk } from './ai-solution-service.ts';
+import { importBaseToDB, importAllLanguageToDB } from './db-service.ts';
 import { generateScreenshotsForQuestions } from './screenshots-service.ts';
-
+import { generateSolutionsByAIInBulk } from './ai-solution-service.ts';
+import { translateAll } from './translation-service.ts';
 const performScheduledTask = async () => {
+ 
   console.log('Screenshot task started at:', new Date().toISOString());
-  await generateScreenshotsForQuestions();
-  console.log('Screenshot tasks completed at:', new Date().toISOString());
-  console.log('Translation tasks started at:', new Date().toISOString());
-  await translateAll('questions.json', 'EN');
-  console.log('Translation tasks completed at:', new Date().toISOString());
-  console.log('AI solution generation tasks started at:', new Date().toISOString());
-  await generateSolutionsByAIInBulk('png');
-  console.log('AI solution generation tasks completed at:', new Date().toISOString());
+  // await importBaseToDB();
+  // await generateScreenshotsForQuestions();
+  // await generateSolutionsByAIInBulk();
+  // await translateAll();
+  // await importAllLanguageToDB();
 };
 
 performScheduledTask().catch(error => {

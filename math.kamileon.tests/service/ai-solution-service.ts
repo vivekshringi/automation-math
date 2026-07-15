@@ -8,13 +8,14 @@ import { fileURLToPath } from 'node:url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const screenshotsDir = path.resolve(__dirname, '../screenshots');
+const translationDir = path.resolve(__dirname, '../translation');
 const baseUrl = 'http://localhost:3000'; // Replace with your API base URL
 const apiEndpoint = '/community/api/admin-ai/solve'; // Replace with your API endpoint
 
-async function generateSolutionByAI(fileName: string, model = 'gpt-4o-mini') {
+async function generateSolutionByAI(imageName: string, model = 'gpt-4o-mini') {
   try {
-    const fullPath = path.join(screenshotsDir, fileName);
-    console.log(`[AI] Starting hint/solution generation for ${fileName} using model ${model}`);
+    const fullPath = path.join(screenshotsDir, imageName);
+    console.log(`[AI] Starting hint/solution generation for ${imageName} using model ${model}`);
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     let api: any = await request.newContext({
       baseURL: baseUrl, // Replace with your API base URL
@@ -55,9 +56,9 @@ async function generateSolutionByAI(fileName: string, model = 'gpt-4o-mini') {
     console.log('[AI] AI solution response received. Updating questions.json.');
     const pathInfo = path.parse(fullPath);
     const questionId = parseInt(pathInfo.name, 10); // Assuming the file name is the question ID
-    await updateJsonValueInArray(path.join(screenshotsDir, 'questions.json'), questionId, 'hint', responseBody.hint);
+    await updateJsonValueInArray(path.join(translationDir, 'questions.json'), questionId, 'hint', responseBody.hint);
     await updateJsonValueInArray(
-      path.join(screenshotsDir, 'questions.json'),
+      path.join(translationDir, 'questions.json'),
       questionId,
       'solution',
       responseBody.solution,
